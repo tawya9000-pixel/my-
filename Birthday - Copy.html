@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Love </title>
+    <style>
+                /* --- Cake Section Optimization --- */
+        html, body { margin: 0; padding: 0; width: 100%; height: 100%; background-color: #fff0f5; font-family: sans-serif; overflow-x: hidden; }
+        #cakeSection { width: 100%; height: 100vh; text-align: center; padding-top: 80px; box-sizing: border-box; }
+        
+        /* ကိတ်မုန့်ကို အလယ်ဗဟိုတည့်တည့်တွင် စုစည်းပေးထားခြင်း */
+        .cake-container { width: 220px; margin: 0 auto 30px auto; display: flex; flex-direction: column; align-items: center; }
+        
+        /* ကိတ်မုန့်အလွှာများကို ဝိုင်းဝိုင်းလေးနှင့် ခရင်မ်ပုံစံဖြစ်အောင် ပြင်ဆင်ခြင်း */
+        .layer { border-radius: 20px 20px 10px 10px; margin: -2px auto 0 auto; animation: dropIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; opacity: 0; box-shadow: inset 0 -5px 0 rgba(0,0,0,0.05), inset 0 8px 0 rgba(255,255,255,0.4); }
+        @keyframes dropIn { from { transform: translateY(-100vh); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        
+        /* အောက်ခြေအလွှာက အရင်ကျပြီးမှ အပေါ်အလွှာများ ဆင့်ကျလာစေရန် စက္ကန့်များ ပြောင်းလဲထားခြင်း */
+        .layer-6 { width: 200px; height: 35px; background-color: #ffb6c1; animation-delay: 0.1s; z-index: 1; }
+        .layer-5 { width: 170px; height: 32px; background-color: #ffc0cb; animation-delay: 0.3s; z-index: 2; }
+        .layer-4 { width: 140px; height: 30px; background-color: #ffe4e1; animation-delay: 0.5s; z-index: 3; }
+        .layer-3 { width: 110px; height: 28px; background-color: #ffb6c1; animation-delay: 0.7s; z-index: 4; }
+        .layer-2 { width: 80px;  height: 26px; background-color: #ffc0cb; animation-delay: 0.9s; z-index: 5; }
+        .layer-1 { width: 50px;  height: 24px; background-color: #ffe4e1; animation-delay: 1.1s; z-index: 6; }
+        
+        /* ဖယောင်းတိုင်နှင့် မီးတောက် စစ်စစ်ပုံစံ ဖန်တီးခြင်း */
+        .candle { width: 8px; height: 30px; background: linear-gradient(to right, #e63946, #f1faee, #e63946); margin: 0 auto; position: relative; animation: dropIn 0.5s ease forwards; animation-delay: 1.3s; opacity: 0; z-index: 7; }
+        .flame { position: absolute; top: -15px; left: 50%; transform: translateX(-50%) scale(0); width: 12px; height: 18px; background: radial-gradient(circle, #ffb703 20%, #ff4d6d 90%); border-radius: 50% 50% 20% 20%; transform-origin: bottom center; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .flame.lit { transform: translateX(-50%) scale(1); animation: flicker 0.1s ease-in-out infinite alternate; }
+        @keyframes flicker { from { transform: translateX(-50%) scale(1) rotate(-1deg); } to { transform: translateX(-50%) scale(1.05) rotate(1deg); } }
+
+        .main-btn { padding: 15px 40px; font-size: 18px; border: none; border-radius: 30px; cursor: pointer; background-color: #ff4d6d; color: white; font-weight: bold; margin-top: 30px; }
+        
+                /* --- Book Section Optimization --- */
+                /* --- Book Section Center Alignment Fix --- */
+                /* --- 3D Book Section Fixed --- */
+                /* --- 3D Responsive Book Fix --- */
+        #bookSection { 
+            display: none; 
+            width: 140px;       /* စာအုပ်တစ်ဖက်အကျယ် (ဖွင့်လိုက်လျှင် ၂ဆ ၂၈၀px ဖြစ်ပြီး ဖုန်းနှင့် ကွက်တိကျမည်) */
+            height: 280px; 
+            margin-top: 100px;
+            position: absolute; /* အလယ်ဗဟိုချက်ကို အသေသတ်မှတ်ရန် */
+            left: 50vw;         /* မျက်နှာပြင်၏ ဗဟိုတည့်တည့်သို့ ပို့ခြင်း */
+            transform-style: preserve-3d; 
+            /* စာအုပ်၏ အလယ်မြှောင်းကို ဗဟိုတည့်တည့်တွင် ထားရန် ညာဘက်သို့ အနည်းငယ် ရွှေ့ပေးထားခြင်း */
+            transform: perspective(1000px) translateX(0px); 
+            transition: transform 1s ease;
+        }
+
+                /* --- 3D Book Cover Fix (ကြိုမပွင့်စေရန် ပြင်ဆင်ချက်) --- */
+        #bookSection::before {
+            content: ''; position: absolute;
+            /* စာအုပ်မလှန်ခင်တွင် ညာဘက်ခြမ်း မျက်နှာဖုံးအောက်၌သာ ကွက်တိ ခံထားရန် */
+            width: 104%; height: 104%; top: -2%; left: -2%;
+            background: #d93856; border-radius: 0 8px 8px 0;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15); z-index: 0;
+            transform: translateZ(-2px);
+            /* စာမျက်နှာ လှန်လိုက်မှ ဘယ်ဘက်အဖုံးပါ လိုက်ပွင့်လာမည့် Animation စနစ် */
+            transition: width 0.3s ease, left 0.3s ease, border-radius 0.3s ease;
+        }
+
+        /* ပထမစာမျက်နှာ လှန်လိုက်ပြီဆိုမှ အဖုံးကို ဘယ်ဘက်အထိပါ ကျယ်သွားစေခြင်း */
+        #bookSection:has(.flipped)::before {
+            width: 204%;
+            left: -102%;
+            border-radius: 6px;
+        }
+
+        .page { 
+            position: absolute; 
+            width: 100%; height: 100%; 
+            top: 0; left: 0; 
+            transform-origin: left center; 
+            transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1); 
+            transform-style: preserve-3d; 
+        }
+
+        .front, .back { 
+            position: absolute; 
+            width: 100%; height: 100%; 
+            backface-visibility: hidden; 
+            display: flex; flex-direction: column; 
+            align-items: center; justify-content: space-between; 
+            box-sizing: border-box; padding: 10px; 
+            text-align: center; font-size: 11px; line-height: 1.4;
+            box-shadow: inset 3px 0 10px rgba(0,0,0,0.1), 3px 3px 8px rgba(0,0,0,0.05); 
+        }
+
+        .front { background: #fffdf9; border-radius: 0 6px 6px 0; color: #333; }
+        .back { background: #fffcee; transform: rotateY(180deg); border-radius: 6px 0 0 6px; color: #333; }
+        
+        /* ပုံများ အရွယ်အစား မပျက်စေရန် ထိန်းညှိခြင်း */
+        .page img { width: 100%; height: 110px; object-fit: cover; border-radius: 4px; }
+        .page.flipped { transform: rotateY(-180deg); }
+        
+        #p1 .front { background: linear-gradient(135deg, #ff4d6d, #ff758f); color: white; border-radius: 0 6px 6px 0; justify-content: center; }
+        #p1 h2 { font-size: 16px; margin-bottom: 5px; }
+        #p1 { z-index: 4; } #p2 { z-index: 3; } #p3 { z-index: 2; } #p4 { z-index: 1; }
+
+        /* အလွန်သေးငယ်သော ဖုန်းမျက်နှာပြင်များအတွက် ထပ်ဆင့်ညှိပေးခြင်း */
+        @media (max-width: 360px) {
+            #bookSection {
+                width: 130px;
+                height: 250px;
+                transform: perspective(1000px) translateX(30px);
+            }
+            .page img { height: 95px; }
+            .front, .back { padding: 6px; font-size: 10px; }
+        }
+
+        
+        /* လမ်းညွှန်စာသားလေးအား ပိုမိုထင်ရှားစေခြင်း */
+        .hint-text { 
+            margin-top: 35px; 
+            font-size: 15px; 
+            color: #ff4d6d; 
+            font-weight: bold;
+            display: none; 
+            text-align: center; 
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }/* --- Snowfall Effect Styles --- */
+.snowflake {
+    position: absolute;
+    top: -10px;
+    color: #fff; /* နှင်းပွင့်အရောင် (အဖြူရောင်) */
+    font-size: 1em;
+    pointer-events: none; /* စာအုပ်ကို နှိပ်ရခက်ခဲမှု မရှိစေရန် */
+    z-index: 9999; /* နှင်းပွင့်များကို အပေါ်ဆုံးတွင် ပြသရန် */
+    animation: fall linear infinite;
+}
+@keyframes fall {
+    0% { transform: translateY(0) translateX(0); opacity: 1; }
+    50% { transform: translateY(50vh) translateX(20px); opacity: 0.8; }
+    100% { transform: translateY(105vh) translateX(-20px); opacity: 0; }
+}
+            /* --- Smooth Transition Effects --- */
+        #cakeSection, #bookSection, #hintText {
+            transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+            opacity: 1;
+        }
+        .fade-out {
+            opacity: 0 !important;
+            transform: scale(0.9); /* ပျောက်သွားချိန်တွင် အနည်းငယ် သေးသွားစေရန် */
+        }
+        .fade-in {
+            animation: fadeInPage 1s ease-in-out forwards;
+        }
+                @keyframes fadeInPage {
+            from { opacity: 0; transform: perspective(1000px) scale(0.9); }
+            to { opacity: 1; transform: perspective(1000px) scale(1); }
+        }
+</style>
+</head>
+<body><body style="overflow: hidden; position: relative;">
+
+
+    <audio id="bgMusic" src="https://files.catbox.moe/50sq5z.mp3" loop></audio>
+
+    <div id="cakeSection">
+        <div class="cake-container">
+            <div class="candle"><div class="flame" id="flame"></div></div>
+            <div class="layer layer-1"></div><div class="layer layer-2"></div><div class="layer layer-3"></div>
+            <div class="layer layer-4"></div><div class="layer layer-5"></div><div class="layer layer-6"></div>
+        </div>
+        <button id="actionBtn" class="main-btn"> မီးထွန်းမယ်</button>
+    </div>
+
+    <div id="bookSection">
+        <div class="page" id="p1">
+            <div class="front"><h2>Our Story </h2><p>Happy Birthday, My Love!<br>(နှိပ်ပြီး လှန်ပါ)</p></div>
+            <div class="back"><img src="https://imgh.in/host/ko195o" alt="image" /><p><b>စာမျက်နှာ ၁</b><br>ကိုယ်တို့ စတင်ဆုံတွေ့ခဲ့တဲ့ နေ့လေးကို အမြဲသတိရပါတယ်... </p></div>
+        </div>
+        <div class="page" id="p2">
+            <div class="front"><img src="https://imgh.in/host/86mwyc" alt="image" /><p><b>စာမျက်နှာ ၂</b><br>မင်းရဲ့ အပြုံးလေးတွေက ကိုယ့်ကမ္ဘာကို အလင်းပေးခဲ့တယ် အချစ်ရယ်။ 😊</p></div>
+            <div class="back"><img src="https://imgh.in/host/v9ys1m" alt="image" /><p><b>စာမျက်နှာ ၃</b><br>အတူတူ ဖြတ်သန်းခဲ့တဲ့ အချိန်တိုင်းက တန်ဖိုးမဖြတ်နိုင်တဲ့ အမှတ်တရတွေပါ။ </p></div>
+        </div>
+        <div class="page" id="p3">
+            <div class="front"><img src="https://imgh.in/host/pqrq73" alt="image" /><p><b>စာမျက်နှာ ၄</b><br>စိတ်ကောက်ရင်လည်း ချစ်ဖို့ကောင်းသလို၊ နွေးထွေးမှုလည်း ပေးတယ်။ </p></div>
+            <div class="back"><img src="https://imgh.in/host/x5pen8" alt="image" /><p><b>စာမျက်နှာ ၅</b><br>နောင်နှစ်ပေါင်းများစွာတိုင်အောင် ဒီထက်မက ပိုချစ်သွားပါ့မယ်။ </p></div>
+        </div>
+        <div class="page" id="p4">
+            <div class="front"><img src="https://imgh.in/host/gtuh3y" alt="image" /><p style="color: #ff4d6d; font-weight: bold;">စာမျက်နှာ ၆ (Happy Birthday!) </p><p>မွေးနေ့မှစ၍ ပျော်ရွှင်မှုတွေပဲ ပိုင်ဆိုင်ပါစေနော် မိန်းကလေး။ </p></div>
+            <div class="back"><h3>The End </h3><p>ဖတ်ရှုပေးလို့ ကျေးဇူးတင်ပါတယ်။</p></div>
+        </div>
+    </div>
+
+    <div class="hint-text" id="hintText"> စာအုပ်ကို နှိပ်ပြီး စာမျက်နှာလှန်ပါ </div>
+
+        <script>
+        var flame = document.getElementById('flame');
+        var actionBtn = document.getElementById('actionBtn');
+        var cakeSection = document.getElementById('cakeSection');
+        var bookSection = document.getElementById('bookSection');
+        var hintText = document.getElementById('hintText');
+        var bgMusic = document.getElementById('bgMusic');
+        var currentState = "light"; 
+
+        // မီးထွန်းရန် နှင့် မီးမှုတ်ရန် ခလုတ် လုပ်ဆောင်ချက်
+               actionBtn.addEventListener('click', function() {
+            if (currentState === "light") {
+                flame.classList.add('lit');
+                actionBtn.innerText = " မီးမှုတ်မယ်";
+                currentState = "blow";
+                try { bgMusic.play(); } catch(err) {}
+            } 
+            // အခုအောက်က else if ကနေ စတင်ပြီး ခလုတ်ပိတ်တဲ့ စကွင်းကွင်းပိတ်အထိ အစားထိုးရမှာပါ
+            else if (currentState === "blow") {
+                flame.classList.remove('lit');
+                actionBtn.style.display = 'none'; // ခလုတ်ကို အရင်ဖျောက်လိုက်သည်
+                
+                // ကိတ်မုန့်ကို ဖြည်းဖြည်းချင်း မှေးမှိန်ပျောက်ကွယ်စေခြင်း (Fade Out)
+                cakeSection.classList.add('fade-out');
+                
+                setTimeout(function() {
+                    cakeSection.style.display = 'none'; // Fade Out ပြီးမှ လုံးဝဖျောက်သည်
+                    
+                    // စာအုပ်နှင့် လမ်းညွှန်စာသားကို မျက်နှာပြင်ပေါ် တင်ပေးခြင်း
+                    bookSection.style.display = 'block';
+                    hintText.style.display = 'block';
+                    
+                    // စာအုပ်ကို ဖြည်းဖြည်းချင်း အလင်းပွင့်လာစေခြင်း (Fade In)
+                    bookSection.classList.add('fade-in');
+                }, 800); // 0.8 စက္ကန့် စောင့်ပြီးမှ စာအုပ်ကို ပြောင်းလဲပြသမည်
+            }
+        }); // ဤနေရာတွင် ခလုတ်လုပ်ဆောင်ချက် ပြီးဆုံးပါသည်
+
+        // စာအုပ်လှန်သည့် စနစ် (3D Page Flipping Logic)
+        var currentPage = 1;
+        var totalPages = 4;
+
+        bookSection.addEventListener('click', function() {
+            if (currentPage <= totalPages) {
+                // စာမျက်နှာကို ရှေ့သို့ လှန်ခြင်း
+                var page = document.getElementById('p' + currentPage);
+                page.classList.add('flipped');
+                
+                // စာမျက်နှာ လှန်နေစဉ်အတွင်း z-index ကို စနစ်တကျ ပြောင်းလဲပေးခြင်း
+                (function(pNum) {
+                    setTimeout(function() { 
+                        document.getElementById('p' + pNum).style.zIndex = pNum; 
+                    }, 300);
+                })(currentPage);
+
+                currentPage++;
+            } else {
+                // စာအုပ်ဆုံးသွားပါက အစမှ ပြန်စရန် စာမျက်နှာအားလုံးကို ပြန်ပိတ်ခြင်း
+                for (var i = totalPages; i >= 1; i--) {
+                    var page = document.getElementById('p' + i);
+                    page.classList.remove('flipped');
+                }
+                
+                // Z-Index များကို မူလအတိုင်း ပြန်စီပေးခြင်း
+                setTimeout(function() {
+                    document.getElementById('p1').style.zIndex = 4;
+                    document.getElementById('p2').style.zIndex = 3;
+                    document.getElementById('p3').style.zIndex = 2;
+                    document.getElementById('p4').style.zIndex = 1;
+                }, 500);
+
+                currentPage = 1;
+            }
+        });// --- Snowfall Effect Logic ---
+function createSnowflake() {
+    const snowflake = document.createElement('div');
+    snowflake.classList.add('snowflake');
+    
+    // နှင်းပွင့်သင်္ကေတ အမျိုးမျိုး
+    const snowShapes = ['❄', '❅', '❆', '•'];
+    snowflake.innerText = snowShapes[Math.floor(Math.random() * snowShapes.length)];
+    
+    snowflake.style.left = Math.random() * 100 + 'vw';
+    snowflake.style.animationDuration = Math.random() * 3 + 2 + 's'; // ၂ စက္ကန့်မှ ၅ စက္ကန့်ကြား ကြွေကျနှုန်း
+    snowflake.style.fontSize = Math.random() * 10 + 10 + 'px'; // နှင်းပွင့်အရွယ်အစား စုံလင်စေရန်
+    snowflake.style.opacity = Math.random();
+    
+    document.body.appendChild(snowflake);
+    
+    // ကြွေကျပြီးသား နှင်းပွင့်များကို ၅ စက္ကန့်အကြာတွင် ဖျက်ထုတ်ခြင်း
+    setTimeout(() => {
+        snowflake.remove();
+    }, 5000);
+}
+// ၃၀၀ မီလီစက္ကန့်တိုင်း နှင်းပွင့်အသစ်တစ်ပွင့် စီမံပေးခြင်း
+setInterval(createSnowflake, 300);
+    </script>
+
+</body>
+</html>
